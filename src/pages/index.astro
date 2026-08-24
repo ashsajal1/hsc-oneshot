@@ -1,6 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
+const admissionYears = [
+  { num: "ঢাবি ‘ক’", title: "গণিত — লিখিত প্রশ্ন (২০১৯-২০ থেকে ২০২৪-২৫)", path: "/admission/du-ka" },
+];
+
 const b2Chapters = [
   { num: 1, title: "শ্রেণিবিন্যাস", path: "/b2/1" },
   { num: 2, title: "হাইড্রা", path: "/b2/2" },
@@ -50,6 +54,20 @@ const p2Chapters = [
       <p class="subtitle">
         এইচএসসি — সকল অধ্যায়ের সংক্ষিপ্ত ও গুরুত্বপূর্ণ নোটস
       </p>
+
+      <section>
+        <h2>ভর্তি প্রস্তুতি — ঢাকা বিশ্ববিদ্যালয় ‘ক’ ইউনিট</h2>
+        <div class="grid">
+          {
+            admissionYears.map((ch) => (
+              <a href={ch.path} class="card">
+                <span class="num">{ch.num}</span>
+                <span class="title">{ch.title}</span>
+              </a>
+            ))
+          }
+        </div>
+      </section>
 
       <section>
         <h2>পদার্থবিজ্ঞান ১ম পত্র</h2>
@@ -156,8 +174,10 @@ const p2Chapters = [
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 2rem;
+      min-width: 2rem;
       height: 2rem;
+      padding: 0 0.4rem;
+      white-space: nowrap;
       border-radius: 6px;
       background: var(--num-bg);
       color: var(--num-text);
