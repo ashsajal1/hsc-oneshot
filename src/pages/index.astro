@@ -45,107 +45,262 @@ const p2Chapters = [
   { num: 10, title: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", path: "/p2/10" },
   { num: 11, title: "জ্যোতির্বিজ্ঞান", path: "/p2/11" },
 ];
+
+const totalNotes = p1Chapters.length + p2Chapters.length + b2Chapters.length;
+
+const icons = {
+  cap: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>`,
+  atom: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="1.4" fill="currentColor"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg>`,
+  zap: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  leaf: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+  search: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+  arrow: `<svg class="arrow" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`,
+};
+
+const subjects = [
+  {
+    id: "admission",
+    icon: "cap",
+    title: "ভর্তি প্রস্তুতি",
+    subtitle: "ঢাকা বিশ্ববিদ্যালয় ‘ক’ ইউনিট",
+    items: admissionYears,
+  },
+  {
+    id: "p1",
+    icon: "atom",
+    title: "পদার্থবিজ্ঞান ১ম পত্র",
+    subtitle: "",
+    items: p1Chapters,
+  },
+  {
+    id: "p2",
+    icon: "zap",
+    title: "পদার্থবিজ্ঞান ২য় পত্র",
+    subtitle: "",
+    items: p2Chapters,
+  },
+  {
+    id: "b2",
+    icon: "leaf",
+    title: "জীববিজ্ঞান ২য় পত্র",
+    subtitle: "প্রাণীবিজ্ঞান",
+    items: b2Chapters,
+  },
+];
 ---
 
 <Layout title="HSC Oneshot">
   <main>
     <div class="container">
-      <h1>HSC ওনশট</h1>
-      <p class="subtitle">
-        এইচএসসি — সকল অধ্যায়ের সংক্ষিপ্ত ও গুরুত্বপূর্ণ নোটস
-      </p>
-
-      <section>
-        <h2>ভর্তি প্রস্তুতি — ঢাকা বিশ্ববিদ্যালয় ‘ক’ ইউনিট</h2>
-        <div class="grid">
-          {
-            admissionYears.map((ch) => (
-              <a href={ch.path} class="card">
-                <span class="num">{ch.num}</span>
-                <span class="title">{ch.title}</span>
-              </a>
-            ))
-          }
+      <header class="hero">
+        <h1>HSC <span class="grad">ওনশট</span></h1>
+        <p class="subtitle">এক ঠিকানায় অধ্যায়ভিত্তিক নোটস, সূত্র ও বিগত সালের প্রশ্ন</p>
+        <div class="stats">
+          <span class="chip"><strong>৩২</strong> অধ্যায়ের নোটস</span>
+          <span class="chip"><strong>২৪</strong>টি ঢাবি ‘ক’ প্রশ্ন</span>
+          <span class="chip">অফলাইনে পড়া যায়</span>
         </div>
-      </section>
-
-      <section>
-        <h2>পদার্থবিজ্ঞান ১ম পত্র</h2>
-        <div class="grid">
-          {
-            p1Chapters.map((ch) => (
-              <a href={ch.path} class="card">
-                <span class="num">{ch.num}</span>
-                <span class="title">{ch.title}</span>
-              </a>
-            ))
-          }
+        <div class="search-wrap">
+          <span class="search-icon" set:html={icons.search} />
+          <input
+            id="search"
+            type="search"
+            placeholder="অধ্যায় খুঁজুন..."
+            aria-label="অধ্যায় খুঁজুন"
+            autocomplete="off"
+          />
         </div>
-      </section>
+      </header>
 
-      <section>
-        <h2>পদার্থবিজ্ঞান ২য় পত্র</h2>
-        <div class="grid">
-          {
-            p2Chapters.map((ch) => (
-              <a href={ch.path} class="card">
-                <span class="num">{ch.num}</span>
-                <span class="title">{ch.title}</span>
-              </a>
-            ))
-          }
-        </div>
-      </section>
-
-      <section>
-        <h2>জীববিজ্ঞান ২য় পত্র (প্রাণীবিজ্ঞান)</h2>
-        <div class="grid">
-          {
-            b2Chapters.map((ch) => (
-              <a href={ch.path} class="card">
-                <span class="num">{ch.num}</span>
-                <span class="title">{ch.title}</span>
-              </a>
-            ))
-          }
-        </div>
-      </section>
+      <div id="sections">
+        {
+          subjects.map((s) => (
+            <section class={`subject ${s.id}`}>
+              <div class="section-head">
+                <span class="icon" set:html={icons[s.icon as keyof typeof icons]} />
+                <div>
+                  <h2>{s.title}</h2>
+                  {s.subtitle && <p class="sub">{s.subtitle}</p>}
+                </div>
+              </div>
+              <div class="grid">
+                {s.items.map((ch) => (
+                  <a href={ch.path} class="card">
+                    <span class="num">{ch.num}</span>
+                    <span class="title">{ch.title}</span>
+                    <Fragment set:html={icons.arrow} />
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+      <p id="no-results" hidden>কোনো ফলাফল পাওয়া যায়নি।</p>
     </div>
   </main>
 
+  <script>
+    const input = document.getElementById('search') as HTMLInputElement | null;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('#sections .subject'));
+    const noResults = document.getElementById('no-results');
+    const apply = () => {
+      const q = (input?.value ?? '').trim().toLowerCase();
+      let total = 0;
+      sections.forEach((sec) => {
+        let visible = 0;
+        sec.querySelectorAll<HTMLElement>('.card').forEach((card) => {
+          const hit = !q || (card.textContent ?? '').toLowerCase().includes(q);
+          card.hidden = !hit;
+          if (hit) visible++;
+        });
+        sec.hidden = visible === 0;
+        total += visible;
+      });
+      if (noResults) noResults.hidden = total !== 0;
+    };
+    input?.addEventListener('input', apply);
+    document.addEventListener('keydown', (e) => {
+      const el = document.activeElement;
+      if (e.key === '/' && !(el instanceof HTMLInputElement) && !(el instanceof HTMLTextAreaElement)) {
+        e.preventDefault();
+        input?.focus();
+      }
+    });
+  </script>
+
   <style>
     main {
-      min-height: 100vh;
-      padding: 2rem 1rem;
+      flex: 1;
+      padding: 2.5rem 1rem 3rem;
       background: var(--bg);
     }
     .container {
       max-width: 800px;
       margin: 0 auto;
     }
-    h1 {
-      font-size: 1.8rem;
-      font-weight: 700;
+    .hero {
       text-align: center;
-      margin-bottom: 0.25rem;
+      padding: 1rem 0 2.25rem;
+    }
+    h1 {
+      font-size: clamp(2rem, 6vw, 2.6rem);
+      font-weight: 700;
+      margin: 0 0 0.35rem;
       color: var(--text);
     }
-    .subtitle {
-      text-align: center;
-      color: var(--text-secondary);
-      margin-bottom: 2.5rem;
-      font-size: 0.95rem;
+    .grad {
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    section {
-      margin-bottom: 2rem;
+    .subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.28rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow);
+    }
+    .chip strong {
+      color: var(--num-text);
+      font-weight: 700;
+    }
+    .search-wrap {
+      position: relative;
+      max-width: 430px;
+      margin: 1.5rem auto 0;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.95rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary);
+      display: flex;
+      pointer-events: none;
+    }
+    #search {
+      width: 100%;
+      padding: 0.68rem 1.1rem 0.68rem 2.55rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    #search:focus {
+      outline: none;
+      border-color: var(--num-text);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    #sections {
+      display: flex;
+      flex-direction: column;
+      gap: 2.1rem;
+    }
+    .subject {
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+    }
+    .subject.admission {
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.12);
+    }
+    .subject.p2 {
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.12);
+    }
+    .subject.b2 {
+      --accent: #16a34a;
+      --accent-soft: rgba(22, 163, 74, 0.12);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      flex-shrink: 0;
     }
     h2 {
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-bottom: 1rem;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 0;
       color: var(--text-heading);
-      border-bottom: 2px solid var(--border);
-      padding-bottom: 0.5rem;
+    }
+    .sub {
+      margin: 0.05rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
     }
     .grid {
       display: grid;
@@ -159,16 +314,18 @@ const p2Chapters = [
       padding: 0.85rem 1rem;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 10px;
       text-decoration: none;
       color: inherit;
       transition:
+        transform 0.15s ease,
         border-color 0.15s,
         box-shadow 0.15s;
     }
     .card:hover {
-      border-color: var(--num-text);
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px var(--accent-soft);
     }
     .num {
       display: flex;
@@ -178,17 +335,38 @@ const p2Chapters = [
       height: 2rem;
       padding: 0 0.4rem;
       white-space: nowrap;
-      border-radius: 6px;
-      background: var(--num-bg);
-      color: var(--num-text);
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       flex-shrink: 0;
     }
     .title {
+      flex: 1;
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-heading);
+      line-height: 1.55;
+    }
+    .arrow {
+      flex-shrink: 0;
+      color: var(--text-secondary);
+      opacity: 0.55;
+      transition:
+        transform 0.15s,
+        color 0.15s,
+        opacity 0.15s;
+    }
+    .card:hover .arrow {
+      transform: translateX(3px);
+      color: var(--accent);
+      opacity: 1;
+    }
+    #no-results {
+      text-align: center;
+      color: var(--text-secondary);
+      margin-top: 2.5rem;
     }
   </style>
 </Layout>

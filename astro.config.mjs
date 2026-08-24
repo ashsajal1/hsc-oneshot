@@ -16,9 +16,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico'],
       manifest: {
-        name: 'HSC Physics Oneshot',
-        short_name: 'HSC Physics',
-        description: 'HSC Physics - Complete Oneshot Notes',
+        name: 'HSC Oneshot',
+        short_name: 'HSC Oneshot',
+        description: 'HSC নোটস ও ভর্তি প্রস্তুতি — এক ঠিকানায়',
         theme_color: '#1e293b',
         background_color: '#ffffff',
         display: 'standalone',
