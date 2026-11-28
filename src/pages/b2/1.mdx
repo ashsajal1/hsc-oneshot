@@ -2,8 +2,16 @@
 layout: ../../layouts/Layout.astro
 title: শ্রেণিবিন্যাসের
 ---
+import AdmissionHot from '../../components/AdmissionHot.astro';
 
-
+<AdmissionHot
+  counts={[['ঢাবি ক', 25], ['চবি', 15], ['জাবি', 36], ['খুবি', 1], ['শাবি', 1], ['গুচ্ছ', 5]]}
+  topics={[
+    { name: "সিলোম ও প্রতিসাম্যের ভিত্তিতে শ্রেণিবিন্যাস", stars: 3, q: "Porifera ও Echinodermata পর্বের দুটি করে পৃথকীকরণ বৈশিষ্ট্য ও একটি করে উদাহরণ লেখো।" },
+    { name: "প্রধান পর্বের শনাক্তকারী বৈশিষ্ট্য", stars: 3, q: "Arthropoda পর্বের প্রাণীর পাঁচটি শনাক্তকারী বৈশিষ্ট্য লেখো।" },
+    { name: "Platyhelminthes বনাম Nemathelminthes", stars: 3, q: "Platyhelminthes ও Nemathelminthes এর পাঁচটি প্রধান পার্থক্য লেখো।" },
+  ]}
+/>
 ## প্রধান আলোচ্য বিষয়সমূহ
 
 এই অধ্যায়টিকে মূলত দুটি অংশে ভাগ করা যায়: **শ্রেণিবিন্যাসের ভিত্তি** এবং **প্রধান পর্বসমূহের পরিচিতি**।

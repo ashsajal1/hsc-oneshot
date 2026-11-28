@@ -1,0 +1,165 @@
+---
+interface Topic {
+  name: string;
+  stars: 1 | 2 | 3;
+  q: string;
+}
+
+interface Props {
+  /** [exam short name, question count] — chapter totals, newest window */
+  counts: [string, number][];
+  /** Overrides the "this chapter" wording, e.g. when counts cover a whole section */
+  scope?: string;
+  topics: Topic[];
+}
+
+const { counts, scope, topics } = Astro.props;
+
+const bn = (n: number) =>
+  String(n).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+---
+
+<section class="hot" aria-label="ভর্তি পরীক্ষায় এই অধ্যায়ের গুরুত্ব">
+  <div class="hot-head">
+    <p class="hot-title">{scope ?? 'ভর্তি পরীক্ষায় এই অধ্যায়'}</p>
+    <p class="hot-meta">বিগত ১০ বছরের প্রশ্নব্যাংক · মোট প্রশ্নসংখ্যা</p>
+  </div>
+
+  <ul class="hot-counts">
+    {
+      counts.map(([exam, n]) => (
+        <li class:list={['hot-chip', { zero: n === 0 }]}>
+          <span class="hot-exam">{exam}</span>
+          <span class="hot-n">{bn(n)}</span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ol class="hot-list">
+    {
+      topics.map((t) => (
+        <li>
+          <p class="hot-top">
+            <span class="hot-name">{t.name}</span>
+            <span class="hot-stars" title={`গুরুত্ব ${t.stars}/৩`}>
+              {'★'.repeat(t.stars)}
+            </span>
+          </p>
+          <p class="hot-q">“{t.q}”</p>
+        </li>
+      ))
+    }
+  </ol>
+
+  <p class="hot-foot">
+    উৎস: ২০১৬-১৭ – ২০২৫-২৬ সালের ঢাবি ‘ক’, চবি, জাবি, খুবি ও শাবিপ্রবি এবং
+    জিএসটি গুচ্ছ (JUST ও অন্যান্য) ভর্তি প্রশ্নের অধ্যায়ভিত্তিক বিশ্লেষণ।
+    ★★★ প্রায় প্রতি বছর · ★★ নিয়মিত · ★ মাঝে মাঝে।
+  </p>
+</section>
+
+<style>
+  .hot {
+    margin: 1.5rem 0 2rem;
+    padding: 1.05rem 1.1rem 0.9rem;
+    border: 1px solid var(--border-strong);
+    border-left: 4px solid var(--num-text);
+    border-radius: 0 14px 14px 0;
+    background: var(--bg-card);
+    box-shadow: var(--shadow);
+  }
+  .hot-head {
+    margin-bottom: 0.7rem;
+  }
+  .hot-title {
+    margin: 0;
+    color: var(--text-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .hot-meta {
+    margin: 0.05rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+  }
+  .hot-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0 0 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+  .hot-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.3rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    background: var(--num-bg);
+    line-height: 1.6;
+  }
+  .hot-exam {
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+  }
+  .hot-n {
+    color: var(--num-text);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .hot-chip.zero {
+    background: transparent;
+    border: 1px dashed var(--border-strong);
+  }
+  .hot-chip.zero .hot-n {
+    color: var(--text-secondary);
+    font-weight: 400;
+  }
+  .hot-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .hot-list li {
+    padding: 0.6rem 0;
+    border-top: 1px dashed var(--border);
+  }
+  .hot-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin: 0;
+  }
+  .hot-name {
+    color: var(--text-heading);
+    font-size: 0.96rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .hot-stars {
+    flex-shrink: 0;
+    color: #f59e0b;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+  }
+  .hot-q {
+    margin: 0.4rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--border-strong);
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+  .hot-foot {
+    margin: 0.7rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.74rem;
+    line-height: 1.75;
+  }
+</style>
