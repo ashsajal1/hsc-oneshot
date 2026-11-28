@@ -1,0 +1,278 @@
+/* ঢাবি ‘ক’ ইউনিট — গণিত প্রশ্ন ও সমাধান পেজ */
+
+.du-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 0 1.5rem;
+  padding: 1.8rem 1.6rem 1.55rem;
+  border-radius: 20px;
+  background:
+    radial-gradient(120% 130% at 100% 0%, rgba(37, 99, 235, 0.38), transparent 55%),
+    linear-gradient(135deg, #111c33 0%, #1e293b 58%, #0f172a 100%);
+  color: #e2e8f0;
+  box-shadow: 0 20px 42px -26px rgba(2, 6, 23, 0.85);
+}
+
+.du-hero::after {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -65%;
+  height: 75%;
+  background: radial-gradient(closest-side, rgba(96, 165, 250, 0.22), transparent);
+  pointer-events: none;
+}
+
+.du-kicker {
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+}
+
+.du-hero h1 {
+  position: relative;
+  z-index: 1;
+  margin: 0.35rem 0 0.55rem;
+  color: #f8fafc;
+  font-size: clamp(1.55rem, 4vw, 2.1rem);
+  line-height: 1.35;
+}
+
+.du-lead {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  max-width: 62ch;
+  color: #cbd5e1;
+  font-size: 0.97rem;
+  line-height: 1.95;
+}
+
+.du-chips {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.05rem;
+}
+
+.du-chips span {
+  padding: 0.22rem 0.72rem;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  color: #dbeafe;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.du-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.9rem;
+}
+
+.du-toc a {
+  padding: 0.38rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-card);
+  color: var(--text-heading);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.18s;
+}
+
+.du-toc a:hover {
+  border-color: transparent;
+  background: var(--num-bg);
+  color: var(--num-text);
+  transform: translateY(-1px);
+}
+
+.du-year-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  scroll-margin-top: 5rem;
+}
+
+.du-year-label {
+  padding: 0.16rem 0.62rem;
+  border-radius: 999px;
+  background: var(--num-bg);
+  color: var(--num-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.du-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin: 1.55rem 0 0.55rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 5rem;
+}
+
+.du-qnum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--num-bg);
+  color: var(--num-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.du-qbody {
+  flex: 1;
+  min-width: 0;
+}
+
+.du-qbody p {
+  margin: 0;
+  line-height: 1.95;
+}
+
+.du-qbody p + p {
+  margin-top: 0.6rem;
+}
+
+.du-qbody ul,
+.du-qbody ol {
+  margin: 0.5rem 0 0;
+  padding-left: 1.35rem;
+  line-height: 1.9;
+}
+
+.du-qbody > .katex-display:first-child {
+  margin-top: 0;
+}
+
+.du-qbody > .katex-display:last-child {
+  margin-bottom: 0;
+}
+
+.page.wide .katex-display > .katex {
+  font-size: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.solution {
+  margin: 0 0 1.85rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.solution-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in srgb, #10b981 9%, var(--bg-card));
+  color: #047857;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.dark .solution-head {
+  color: #6ee7b7;
+}
+
+.solution-head::before {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 3px color-mix(in srgb, #10b981 22%, transparent);
+}
+
+.solution-body {
+  padding: 0.95rem 1.15rem 0.35rem;
+}
+
+.solution-body > :first-child {
+  margin-top: 0;
+}
+
+.solution-body > :last-child {
+  margin-bottom: 0.75rem;
+}
+
+.solution-body p {
+  margin: 0.6rem 0;
+  line-height: 1.95;
+}
+
+.solution-body .katex-display {
+  margin: 0.95rem 0;
+}
+
+.solution-body table {
+  margin: 0.9rem 0;
+}
+
+@media (max-width: 560px) {
+  .du-hero {
+    padding: 1.35rem 1.15rem;
+    border-radius: 16px;
+  }
+
+  .du-q {
+    padding: 0.85rem 0.9rem;
+  }
+
+  .solution-body {
+    padding: 0.85rem 0.95rem 0.25rem;
+  }
+}
+
+@media print {
+  .du-hero {
+    border: 1px solid #ddd;
+    background: #fff;
+    box-shadow: none;
+    color: #000;
+  }
+
+  .du-hero h1,
+  .du-lead,
+  .du-kicker {
+    color: #000;
+  }
+
+  .du-toc {
+    display: none;
+  }
+
+  .du-q,
+  .solution {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}

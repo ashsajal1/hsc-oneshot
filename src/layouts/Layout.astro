@@ -7,6 +7,7 @@ interface Props {
 
 const { title } = Astro.props;
 const isHome = Astro.url.pathname === '/';
+const isAdmission = Astro.url.pathname.startsWith('/admission/');
 const year = new Date().getFullYear();
 ---
 
@@ -41,7 +42,7 @@ const year = new Date().getFullYear();
         <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
       </button>
     </nav>
-    {isHome ? <slot /> : <div class="page"><slot /></div>}
+    {isHome ? <slot /> : <div class={`page${isAdmission ? ' wide' : ''}`}><slot /></div>}
     <footer>
       <p class="foot-brand">HSC ওনশট</p>
       <p>HSC শিক্ষার্থীদের জন্য বিনামূল্যে নোটস ও প্রশ্নব্যাংক</p>
@@ -225,6 +226,9 @@ const year = new Date().getFullYear();
         margin: 0 auto;
         padding: 2rem 1.25rem 3.5rem;
         flex: 1;
+      }
+      .page.wide {
+        max-width: 1120px;
       }
       .page h1 {
         font-size: 1.7rem;
