@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Layout.astro
-title: ঢাবি ‘ক’ ইউনিট — গণিত লিখিত প্রশ্ন ও সমাধান (২০১৯-২০ থেকে ২০২৪-২৫)
+title: ঢাবি ‘ক’ ইউনিট — গণিত লিখিত প্রশ্ন ও সমাধান (২০১৯-২০ থেকে ২০২৫-২৬)
 ---
 
 import './admission.css';
@@ -8,21 +8,185 @@ import './admission.css';
 <section class="du-hero">
   <p class="du-kicker">ঢাকা বিশ্ববিদ্যালয় · ‘ক’ ইউনিট · বিজ্ঞান</p>
   <h1>গণিত লিখিত প্রশ্ন ও সমাধান</h1>
-  <p class="du-lead">২০১৯-২০ সেশন থেকে চালু হওয়া লিখিত পরীক্ষার বিগত ছয় বছরের গণিত প্রশ্ন, প্রতিটির ধাপে ধাপে পূর্ণ সমাধানসহ।</p>
+  <p class="du-lead">২০১৯-২০ সেশন থেকে চালু হওয়া লিখিত পরীক্ষার বিগত সাত বছরের গণিত প্রশ্ন, প্রতিটির ধাপে ধাপে পূর্ণ সমাধানসহ।</p>
   <div class="du-chips">
-    <span>৬টি বছর</span>
-    <span>২৪টি প্রশ্ন</span>
+    <span>৭টি বছর</span>
+    <span>২৮টি প্রশ্ন</span>
     <span>পূর্ণ সমাধান</span>
   </div>
 </section>
 
 <div class="du-toc" role="navigation" aria-label="বছর অনুযায়ী">
+  <a href="#y2025">২০২৫-২৬</a>
   <a href="#y2024">২০২৪-২৫</a>
   <a href="#y2023">২০২৩-২৪</a>
   <a href="#y2022">২০২২-২৩</a>
   <a href="#y2021">২০২১-২২</a>
   <a href="#y2020">২০২০-২১</a>
   <a href="#y2019">২০১৯-২০</a>
+</div>
+
+<h2 id="y2025" class="du-year-head">ঢাবি ‘ক’ ভর্তি পরীক্ষা <span class="du-year-label">২০২৫-২৬</span></h2>
+
+<div class="du-q">
+<span class="du-qnum">১</span>
+<div class="du-qbody">
+
+যে বৃত্ত $(4, 0)$ বিন্দুতে $x$-অক্ষকে স্পর্শ করে এবং $y$-অক্ষ থেকে $4$ একক অংশ ছেদ করে, তার সমীকরণ নির্ণয় করো।
+
+<img src="/admission/2025-26/math-circle.png" alt="বৃত্তটি (৪, ০) বিন্দুতে x-অক্ষকে স্পর্শ করে" width="186" height="267" />
+
+</div>
+</div>
+
+<div class="solution">
+<div class="solution-head">সমাধান</div>
+<div class="solution-body">
+
+বৃত্তটি $(4,0)$ বিন্দুতে $x$-অক্ষকে স্পর্শ করে, তাই কেন্দ্র $(4,k)$ এবং ব্যাসার্ধ $r=|k|$।
+
+বৃত্তের সমীকরণ:
+
+$$
+(x-4)^2+(y-k)^2=k^2
+$$
+
+$y$-অক্ষে ($x=0$) ছেদবিন্দু পেতে বসাই:
+
+$$
+16+(y-k)^2=k^2\Rightarrow (y-k)^2=k^2-16
+$$
+
+ছেদক জ্যার দৈর্ঘ্য $4$ একক, তাই
+
+$$
+2\sqrt{k^2-16}=4\Rightarrow k^2-16=4\Rightarrow k=\pm 2\sqrt5
+$$
+
+সুতরাং কেন্দ্র $(4,\pm 2\sqrt5)$ ও ব্যাসার্ধ $2\sqrt5$। কেন্দ্র $(4,2\sqrt5)$ হলে,
+
+$$
+(x-4)^2+(y-2\sqrt5)^2=20\Rightarrow \boxed{x^2+y^2-8x-4\sqrt5\,y+16=0}
+$$
+
+কেন্দ্র $(4,-2\sqrt5)$ হলে (চিত্রে নিচের বৃত্ত),
+
+$$
+\boxed{x^2+y^2-8x+4\sqrt5\,y+16=0}
+$$
+
+যাচাই: $x=0$ বসালে $y^2\mp4\sqrt5\,y+16=0\Rightarrow y=2\sqrt5\pm2$ বা $-2\sqrt5\pm2$, অর্থাৎ জ্যার দৈর্ঘ্য $4$ একক। ✓
+
+</div>
+</div>
+
+<div class="du-q">
+<span class="du-qnum">২</span>
+<div class="du-qbody">
+
+ভূপৃষ্ঠ থেকে একটি কণাকে $100\text{ ft/s}$ বেগে অনুভূমিকের সাথে $\cos^{-1}\left(\frac35\right)$ কোণে নিক্ষেপ করা হলো। $2\text{ s}$ পর নিক্ষেপ বিন্দু থেকে কণাটির দূরত্ব নির্ণয় করো।
+
+<img src="/admission/2025-26/math-projectile.png" alt="প্রক্ষেপণ গতির চিত্র" width="415" height="189" />
+
+</div>
+</div>
+
+<div class="solution">
+<div class="solution-head">সমাধান</div>
+<div class="solution-body">
+
+এখানে $u=100\text{ ft/s}$, $\cos\alpha=\frac35$, $\sin\alpha=\frac45$, $g=32\text{ ft/s}^2$, $t=2\text{ s}$।
+
+অনুভূমিক দূরত্ব:
+
+$$
+x=u\cos\alpha\cdot t=100\cdot\frac35\cdot2=120\text{ ft}
+$$
+
+উল্লম্ব দূরত্ব:
+
+$$
+y=u\sin\alpha\cdot t-\frac12gt^2=100\cdot\frac45\cdot2-\frac12\cdot32\cdot4=160-64=96\text{ ft}
+$$
+
+নিক্ষেপ বিন্দু থেকে দূরত্ব:
+
+$$
+s=\sqrt{x^2+y^2}=\sqrt{120^2+96^2}=\sqrt{23616}=\boxed{24\sqrt{41}\approx153.7\text{ ft}}
+$$
+
+</div>
+</div>
+
+<div class="du-q">
+<span class="du-qnum">৩</span>
+<div class="du-qbody">
+
+$27x^2+6x-(p+2)=0$ সমীকরণের একটি মূল অপরটির বর্গের সমান হলে $p$ এর মান নির্ণয় করো।
+
+</div>
+</div>
+
+<div class="solution">
+<div class="solution-head">সমাধান</div>
+<div class="solution-body">
+
+মূল দুটি $\alpha$ ও $\alpha^2$। সমীকরণ থেকে
+
+$$
+\alpha+\alpha^2=-\frac{6}{27}=-\frac29,\qquad \alpha\cdot\alpha^2=\alpha^3=-\frac{p+2}{27}
+$$
+
+প্রথম সম্পর্ক থেকে
+
+$$
+9\alpha^2+9\alpha+2=0\Rightarrow \alpha=\frac{-9\pm\sqrt{81-72}}{18}=\frac{-9\pm3}{18}
+$$
+
+অর্থাৎ $\alpha=-\frac13$ অথবা $\alpha=-\frac12$।
+
+দ্বিতীয় সম্পর্ক থেকে $p=-27\alpha^3-2$:
+
+- $\alpha=-\frac13$ হলে $p=-27\left(-\frac1{27}\right)-2=1-2=-1$
+- $\alpha=-\frac12$ হলে $p=-27\left(-\frac18\right)-2=\frac{27}{8}-2=\frac{11}{8}$
+
+$$
+\boxed{p=-1\ \text{অথবা}\ p=\frac{11}{8}}
+$$
+
+</div>
+</div>
+
+<div class="du-q">
+<span class="du-qnum">৪</span>
+<div class="du-qbody">
+
+$x=y^2$ এবং $y=x-2$ দ্বারা সীমাবদ্ধ অঞ্চলের ক্ষেত্রফল নির্ণয় করো।
+
+<img src="/admission/2025-26/math-area.png" alt="x=y² ও y=x−2 দ্বারা সীমাবদ্ধ অঞ্চল" width="223" height="186" />
+
+</div>
+</div>
+
+<div class="solution">
+<div class="solution-head">সমাধান</div>
+<div class="solution-body">
+
+বক্ররেখা দুটিকে $y$-এর মাধ্যমে লিখি: $x=y^2$ ও $x=y+2$।
+
+ছেদবিন্দু: $y^2=y+2\Rightarrow y^2-y-2=0\Rightarrow y=2,\,-1$।
+
+$y$-এর সাপেক্ষে যোগজ করে (ডান বক্র $x=y+2$):
+
+$$
+A=\int_{-1}^{2}\left[(y+2)-y^2\right]dy=\left[\frac{y^2}{2}+2y-\frac{y^3}{3}\right]_{-1}^{2}
+$$
+
+$$
+=\left(2+4-\frac83\right)-\left(\frac12-2+\frac13\right)=\frac{10}{3}+\frac76=\boxed{\frac92\ \text{বর্গ একক}}
+$$
+
+</div>
 </div>
 
 <h2 id="y2024" class="du-year-head">ঢাবি ‘ক’ ভর্তি পরীক্ষা <span class="du-year-label">২০২৪-২৫</span></h2>
