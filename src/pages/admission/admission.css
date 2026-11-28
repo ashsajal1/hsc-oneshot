@@ -250,6 +250,11 @@
   .solution-body {
     padding: 0.85rem 0.95rem 0.25rem;
   }
+
+  .solution-body table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 @media print {
